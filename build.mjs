@@ -40,7 +40,9 @@ all.forEach(({ folder, id, name }, i) => {
 <main id="main"><p class="crumbs"><a href="/guide/">Guide</a>${icon(CHEVRON)}<span>${folder}</span>${icon(CHEVRON)}<span>${name}</span></p><article>${p.body}</article><nav class="next" aria-label="Previous and next page">${before ? `<a href="${to(before.id)}"><small>Previous</small>${before.name}</a>` : '<span></span>'}${after ? `<a class="after" href="${to(after.id)}"><small>Next</small>${after.name}</a>` : ''}</nav></main>
 <nav class="toc" aria-label="On this page">${parts.length > 1 ? `<p>On this page</p>${parts.map(([, x, t]) => `<a href="#${x}">${t}</a>`).join('')}` : ''}</nav></div>`, 'guide');
 });
-write('licence.html', '', 'Noirscope licence', 'What you may do with Noirscope.', `<main id="main" class="plain"><pre class="licence">${esc(fs.readFileSync('src/licence.txt', 'utf8'))}</pre></main>`);
+// the licence text is an unchanged copy; only its marks for headings and bold words are drawn
+const terms = text => text.trim().split(/\n\s*\n/).slice(1).map(p => p.replace(/\s*\n\s*/g, ' ')).map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\*(.+)\*$/, '<em>$1</em>').replace(/^URL: (\S+)$/, 'Elastic License 2.0, from <a href="$1">$1</a>')}</p>`).join('\n');
+write('licence.html', '', 'Noirscope licence', 'What you may do with Noirscope.', `<main id="main" class="plain credits terms">${fs.readFileSync('src/licence.html', 'utf8').replace('<licence></licence>', () => terms(fs.readFileSync('src/licence.txt', 'utf8')))}</main>`);
 { const p = read('src/pages/credits.html'); write('credits.html', '', 'Noirscope credits', p.about, `<main id="main" class="plain credits">${p.body}</main>`); }
 write('404.html', '', 'Page not found', 'This page does not exist.', '<main id="main" class="plain"><h1>No such page</h1><p>The address is wrong, or the page has moved. <a href="/">Go to the first page</a> or <a href="/guide/">open the guide</a>.</p></main>');
 fs.writeFileSync('docs/.nojekyll', '');
