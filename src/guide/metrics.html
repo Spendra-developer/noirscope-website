@@ -1,0 +1,24 @@
+<!-- Metrics | Show numbers of your app, such as memory and requests, in Noirscope. -->
+<h1>Metrics</h1><p class="lead">Optional: numbers over time, such as memory or requests per second.</p>
+<h2 id="publish">Publish them</h2><p>Your app shows its numbers at an address, usually <code>/metrics</code>, and Noirscope reads them. This is optional.</p><file name="Node.js, with Express">
+// npm install prom-client
+const metrics = require('prom-client');
+metrics.collectDefaultMetrics();
+app.get('/metrics', async (req, res) => {
+  res.type(metrics.register.contentType).send(await metrics.register.metrics());
+});
+</file><file name="Python">
+# pip install prometheus-client
+from prometheus_client import start_http_server
+start_http_server(8000)
+</file><file name="Go">
+// go get github.com/prometheus/client_golang/prometheus/promhttp
+http.Handle("/metrics", promhttp.Handler())
+</file><p>Then open the app in Noirscope, go to <b>Settings &gt; Reading metrics</b> and enter the address. If Noirscope runs in Docker, it must be the address as seen from its container:</p><div class="wide"><table><thead><tr><th>Your app runs</th><th>Address</th></tr></thead><tbody><tr><td>On the same machine</td><td><code>http://host.docker.internal:3000/metrics</code></td></tr><tr><td>In another container</td><td>Join it to the network <code>noirscope_default</code>, then <code>http://container-name:3000/metrics</code></td></tr><tr><td>On another machine</td><td><code>http://its-address:3000/metrics</code></td></tr></tbody></table></div><p>In Kubernetes, add this to the pod template of your Deployment instead. There is no address to enter.</p><file name="deployment.yaml">
+metadata:
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "3000"
+    prometheus.io/path: "/metrics"
+</file>
+<h2 id="use">Use them</h2><p>The dashboard of the app shows them by itself. Under <b>Metrics</b> you can search all of them, or write a PromQL query.</p>

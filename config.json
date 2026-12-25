@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "repo": "https://github.com/Jsujanchowdary/noirscope-install",
+  "folder": "noirscope-install",
+  "image": "ghcr.io/jsujanchowdary/noirscope",
+  "chart": "oci://ghcr.io/jsujanchowdary/charts/noirscope"
+}

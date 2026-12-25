@@ -1,0 +1,9 @@
+<!-- From your code | Send log lines to Noirscope directly from your code. -->
+<h1>From your code</h1><p class="lead">For any language that can make a web request.</p>
+<h2 id="try">Try it</h2><p>Set <code>NOIRSCOPE_KEY</code> where your app runs, and send a line whenever you like. Try it from a terminal first:</p><sh>
+curl -i http://localhost:9090/loki/api/v1/push \
+  -H "Authorization: Bearer $NOIRSCOPE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"streams":[{"stream":{"app":"my-app","level":"info"},
+       "values":[["'$(date +%s)000000000'","hello from my app"]]}]}'
+</sh><p>The answer <code>204</code> means it arrived. Noirscope shows ready examples for Node.js and Python with your own address in them.</p>

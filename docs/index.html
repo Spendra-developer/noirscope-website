@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noirscope: metrics, logs and alerts for your apps</title><meta name="description" content="Metrics, logs, alerts and dashboards for your apps in one place. Free to use, on your own server, with Docker or Helm."><meta property="og:title" content="Noirscope: metrics, logs and alerts for your apps"><meta property="og:description" content="Metrics, logs, alerts and dashboards for your apps in one place. Free to use, on your own server, with Docker or Helm."><meta name="theme-color" content="#050505"><link rel="icon" href="./icon.svg?v=569a7c6b" type="image/svg+xml"><link rel="preload" href="./fonts/sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./style.css?v=a438b1f1"><script src="./site.js?v=69497e9e" defer></script></head>
+<body class="home"><a class="skip" href="#main">Skip to the text</a>
+<header><a class="name" href="./"><img src="./icon.svg?v=569a7c6b" alt="" width="24" height="24">noirscope</a><nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="./features.html">Features</a><a href="./guide/">Guide</a></nav></header>
+<main id="main"><section class="hero top"><h1>Know when your apps break, and why.</h1><div><p class="lead">Noirscope shows the logs, metrics and alerts of all your apps on one screen. It runs on your own server and is free to use.</p><p class="ways"><a class="go" href="./guide/">Install Noirscope</a><a class="go" href="./features.html">See the features</a></p></div></section>
+<figure class="shot"><span class="screen" data-live="apps"><img src="./img/apps.png?v=2aad43fd" width="1920" height="1200" alt="The first page of Noirscope: three apps with their log lines, errors and warnings over 24 hours, and a list of what is going wrong."></span><div class="under"><button type="button" class="pause" aria-pressed="false" hidden>Pause</button></div></figure>
+<section class="works"><h2>How your logs become answers</h2><p>Your apps send their logs. Noirscope saves them, finds what is wrong and tells you.</p><figure class="flow"><div class="board">
+<svg class="wires" aria-hidden="true"></svg>
+<div class="group from" data-n="from"><p>Your apps</p>
+<div class="node" data-n="server"><b>PM2, systemd, log files</b><span>A small reader sends each new line</span></div>
+<div class="node" data-n="boxes"><b>Docker, Kubernetes</b><span>A log collector sends them</span></div>
+<div class="node" data-n="code"><b>Your code</b><span>Sends lines with a web request</span></div>
+<div class="node" data-n="numbers"><b>Metrics address</b><span>Noirscope reads it every few seconds</span></div></div>
+<div class="group core" data-n="core"><p>Noirscope, on your server</p>
+<div class="node save" data-n="save"><b>Where logs are saved</b><span>Local disk, Amazon S3, Google Cloud or Azure. You choose for each app</span></div>
+<div class="node" data-n="key"><b>Key check</b><span>Each key belongs to one app</span></div>
+<div class="node" data-n="logs"><b>Log store</b><span>Every app is kept apart</span></div>
+<div class="node" data-n="think"><b>Analysis</b><span>Finds fields, counts levels, groups equal errors</span></div>
+<div class="node engine" data-n="engine"><b>Metrics engine</b><span>Prometheus, built in</span></div>
+<div class="node" data-n="watch"><b>Alert check</b><span>Looks at every alert each 15 seconds</span></div></div>
+<div class="group to" data-n="to"><p>What you get</p>
+<div class="node" data-n="boards"><b>Dashboards</b><span>What happens, and when it began</span></div>
+<div class="node" data-n="find"><b>Log search</b><span>Live lines, filters and queries</span></div>
+<div class="node" data-n="slack"><b>Slack</b><span>A message in your channel</span></div>
+<div class="node" data-n="mail"><b>Email</b><span>A message in your inbox</span></div></div>
+</div><figcaption><span><i></i>Log lines</span><span><i class="r"></i>Errors</span><span><i class="g"></i>Metrics</span></figcaption></figure><p><a href="./guide/how.html">Read how it works, step by step</a></p></section>
+<section class="pair"><div><h2>Find the cause, not only the error</h2><p>All apps share one clock. When two of them fail together, you see it in one look. Equal errors are counted together, so the most frequent one is on top.</p></div><img src="./img/wrong.png?v=d89c497c" width="1498" height="270" loading="lazy" alt="Two errors, one seen 90 times and one 22 times."></section>
+<section class="pair"><div><h2>Search logs without learning a language</h2><p>Click a level, a status or an address to keep only those lines. Or write a short query such as <code>status = 500</code>.</p></div><div><span class="screen" data-live="logs"><img src="./img/find.png?v=7ee6c8ec" width="1498" height="1020" loading="lazy" alt="Logs with quick filters and lines over time."></span><div class="under"><button type="button" class="pause" aria-pressed="false" hidden>Pause</button></div></div></section>
+<section class="fits"><h2>Works with what you already run</h2><dl><div><dt>Your apps</dt><dd>PM2, systemd, log files, Docker, Kubernetes</dd></div><div><dt>Your code</dt><dd>Node.js, Python, Go, or anything that can send a web request</dd></div><div><dt>Your storage</dt><dd>Local disk, Amazon S3, Google Cloud Storage, Azure Blob Storage</dd></div><div><dt>Your messages</dt><dd>Slack, and email through Gmail, Resend, SendGrid, Brevo or Amazon SES</dd></div></dl></section>
+<section class="start"><h2>Install it today</h2><p>The guide takes you from the first command to the first alert.</p><div class="two"><a href="./guide/docker.html"><b>Docker</b><span>For one server, or to try it on your computer</span></a><a href="./guide/helm.html"><b>Helm</b><span>For a Kubernetes cluster</span></a></div></section>
+</main>
+<footer><canvas class="bits" aria-hidden="true"></canvas><div class="end"><a class="name" href="./"><img src="./icon.svg?v=569a7c6b" alt="" width="24" height="24">noirscope</a><nav aria-label="More"><a href="./">Home</a><a href="./features.html">Features</a><a href="./guide/">Guide</a><a href="./licence.html">Licence</a><a href="https://github.com/Jsujanchowdary/noirscope-install">Install files</a><a href="https://github.com/Jsujanchowdary/noirscope-install/issues">Report a problem</a></nav><span>Version 1.0.0</span></div><p>© 2026 Spendra. Noirscope is developed by Spendra.</p></footer></body></html>

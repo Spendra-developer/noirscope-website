@@ -1,0 +1,11 @@
+<!-- Update | Move to a newer version of Noirscope. -->
+<h1>Update</h1><p class="lead">Your apps, logs and people stay.</p>
+<h2 id="docker">With Docker</h2><p>First make a copy of the volume <code>noirscope_app-data</code>. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
+git pull
+docker compose pull
+docker compose up -d
+</sh>
+<h2 id="helm">With Helm</h2><p>First make a copy of the volume. An update can change how data is saved, and then the older version cannot read it any more. Put the new version number in place of <code>{{version}}</code>.</p><sh>
+helm upgrade noirscope {{chart}} \
+  --version {{version}} -n monitoring --reset-then-reuse-values
+</sh>

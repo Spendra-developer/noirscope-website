@@ -1,0 +1,30 @@
+<!-- Install with Helm | Run Noirscope on Kubernetes with Helm, step by step. -->
+<h1>Install with Helm</h1><p class="lead">For Kubernetes 1.29 or newer. You need <code>kubectl</code> and Helm 3.14 or newer.</p>
+<h2 id="install">Install</h2><p>Put your own email address in. It is what you sign in with.</p><sh>
+helm install noirscope {{chart}} \
+  --version {{version}} -n monitoring --create-namespace \
+  --set auth.adminEmail=you@example.com
+</sh>
+<h2 id="sign-in">Sign in</h2><ol class="do"><li><p>Show the password that was made for you.</p><sh>
+kubectl -n monitoring get secret noirscope \
+  -o jsonpath='{.data.admin-password}' | base64 -d
+</sh></li><li><p>Connect to it from your computer. Leave this running.</p><sh>
+kubectl -n monitoring port-forward svc/noirscope 9090:9090
+</sh></li><li><p>Open <code>http://localhost:9090</code> and sign in. Change the password under <b>Settings</b>.</p></li></ol><p>Next: <a href="/guide/add-app.html">connect your first app</a>.</p>
+<h2 id="options">Common options</h2><p>Put your choices in a file:</p><file name="values.yaml">
+externalUrl: https://watch.example.com   # what people open in the browser
+auth:
+  adminEmail: you@example.com            # used on the first start only
+persistence:
+  size: 30Gi                             # metrics, and logs in the storage Default
+retention: 15d                           # how long metrics are kept
+</file><p>Then use the file:</p><sh>
+helm upgrade --install noirscope {{chart}} \
+  --version {{version}} -n monitoring --create-namespace -f values.yaml
+</sh><p>To see every option:</p><sh>
+helm show values {{chart}} \
+  --version {{version}}
+</sh>
+<h2 id="remove">Remove</h2><sh>
+helm uninstall noirscope -n monitoring
+</sh><p>The volume with your data stays, until you delete it yourself.</p>

@@ -1,0 +1,19 @@
+<!-- Fix problems | Lost password, no logs, Noirscope does not start. -->
+<h1>Fix problems</h1><p class="lead">The usual problems, and what to do.</p>
+<h2 id="no-logs">No logs arrive</h2><div class="wide"><table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td><code>401</code></td><td>The key is wrong or was deleted. Make a new one in the settings of the app.</td></tr><tr><td><code>502</code></td><td>The log store is still starting. Try again after a few seconds.</td></tr><tr><td><code>503</code> with a word about the disk</td><td>The disk of Noirscope is more than 90% full. Make space.</td></tr><tr><td>Failed to connect</td><td>The address is wrong as seen from that machine. <code>localhost</code> always means the machine itself.</td></tr></tbody></table></div>
+<h2 id="password">I lost the admin password</h2><p>With Docker:</p><sh>
+docker compose exec app /bin/noirscope reset-password you@example.com
+</sh><p>With Helm:</p><sh>
+kubectl -n monitoring exec noirscope-0 -- \
+  /bin/noirscope reset-password you@example.com
+</sh>
+<h2 id="start">It does not start</h2><p>With Docker:</p><sh>
+docker compose logs app
+</sh><p>With Helm:</p><sh>
+kubectl -n monitoring get pods
+kubectl -n monitoring describe pod noirscope-0
+kubectl -n monitoring logs noirscope-0
+</sh>
+<h2 id="disk">The disk is full</h2><p>While the disk is more than 90% full, new logs are not saved. The page <b>Apps</b> then shows a warning. See what Docker itself uses, and make space:</p><sh>
+docker system df
+</sh>

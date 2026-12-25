@@ -1,0 +1,7 @@
+<!-- Open it for your team | Put HTTPS in front of Noirscope so that other people can use it. -->
+<h1>Open it for your team</h1><p class="lead">At first only you can reach Noirscope. For other people it needs an address with HTTPS.</p>
+<h2 id="docker">With Docker</h2><p>Put a web server with HTTPS in front of it, such as Caddy, nginx or Traefik, and send the traffic to port 9090. Then tell Noirscope its public address, so that links in emails work:</p><sh>
+echo 'NOIRSCOPE_URL=https://watch.example.com' >> .env
+docker compose up -d
+</sh><p class="warn">Without HTTPS, passwords travel unprotected.</p><p>If the web server runs on another machine, also add <code>NOIRSCOPE_BIND=0.0.0.0</code> to <code>.env</code>.</p>
+<h2 id="helm">With Helm</h2><p>The service is only reachable inside the cluster. Put an Ingress or a load balancer with HTTPS in front of the service <code>noirscope</code>, port 9090, and set <code>externalUrl</code> to its address.</p><p class="warn">Without HTTPS, passwords travel unprotected.</p>

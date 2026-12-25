@@ -1,0 +1,8 @@
+[
+  ["Get started", [["index", "Start here"], ["how", "How it works"]]],
+  ["Install", [["docker", "Docker"], ["helm", "Helm"], ["team", "Open it for your team"], ["update", "Update"]]],
+  ["Connect your app", [["add-app", "Add an app"], ["server-logs", "PM2, systemd, log files"], ["containers", "Docker and Kubernetes"], ["code-logs", "From your code"], ["metrics", "Metrics"]]],
+  ["Use it", [["dashboards", "Dashboards"], ["logs", "Find logs"], ["alerts", "Alerts"]]],
+  ["Settings", [["email", "Email"], ["slack", "Slack"], ["people", "People and access"], ["storage", "Log storage"], ["safety", "Keep it safe"]]],
+  ["Help", [["problems", "Fix problems"]]]
+]

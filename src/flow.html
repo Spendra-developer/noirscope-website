@@ -1,0 +1,20 @@
+<figure class="flow"><div class="board">
+<svg class="wires" aria-hidden="true"></svg>
+<div class="group from" data-n="from"><p>Your apps</p>
+<div class="node" data-n="server"><b>PM2, systemd, log files</b><span>A small reader sends each new line</span></div>
+<div class="node" data-n="boxes"><b>Docker, Kubernetes</b><span>A log collector sends them</span></div>
+<div class="node" data-n="code"><b>Your code</b><span>Sends lines with a web request</span></div>
+<div class="node" data-n="numbers"><b>Metrics address</b><span>Noirscope reads it every few seconds</span></div></div>
+<div class="group core" data-n="core"><p>Noirscope, on your server</p>
+<div class="node save" data-n="save"><b>Where logs are saved</b><span>Local disk, Amazon S3, Google Cloud or Azure. You choose for each app</span></div>
+<div class="node" data-n="key"><b>Key check</b><span>Each key belongs to one app</span></div>
+<div class="node" data-n="logs"><b>Log store</b><span>Every app is kept apart</span></div>
+<div class="node" data-n="think"><b>Analysis</b><span>Finds fields, counts levels, groups equal errors</span></div>
+<div class="node engine" data-n="engine"><b>Metrics engine</b><span>Prometheus, built in</span></div>
+<div class="node" data-n="watch"><b>Alert check</b><span>Looks at every alert each 15 seconds</span></div></div>
+<div class="group to" data-n="to"><p>What you get</p>
+<div class="node" data-n="boards"><b>Dashboards</b><span>What happens, and when it began</span></div>
+<div class="node" data-n="find"><b>Log search</b><span>Live lines, filters and queries</span></div>
+<div class="node" data-n="slack"><b>Slack</b><span>A message in your channel</span></div>
+<div class="node" data-n="mail"><b>Email</b><span>A message in your inbox</span></div></div>
+</div><figcaption><span><i></i>Log lines</span><span><i class="r"></i>Errors</span><span><i class="g"></i>Metrics</span></figcaption></figure>

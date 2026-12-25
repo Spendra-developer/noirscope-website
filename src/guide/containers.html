@@ -1,0 +1,3 @@
+<!-- Docker and Kubernetes | Send container logs to Noirscope with a log collector. -->
+<h1>Docker and Kubernetes</h1><p class="lead">Container logs come in through a log collector.</p>
+<h2 id="collector">Connect a collector</h2><p>A log collector reads the logs of your containers and sends them to Noirscope. Any program that can send to Loki works, such as Grafana Alloy, Fluent Bit or Vector. Give it these values:</p><div class="wide"><table><tbody><tr><th>Address</th><td><code>https://watch.example.com/loki/api/v1/push</code></td></tr><tr><th>Login</th><td>Bearer token: your key</td></tr><tr><th>Or</th><td>User name: anything. Password: your key</td></tr></tbody></table></div>
