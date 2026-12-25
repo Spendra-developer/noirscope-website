@@ -1,0 +1,12 @@
+[
+ ["apps", "All apps", "Every app on one screen", "M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"],
+ ["live", "Live logs", "See new lines as they arrive", "M3 12h4l3-7 4 14 3-7h4"],
+ ["search", "Log search", "Filters, or a short query", "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"],
+ ["errors", "Error groups", "The same errors, counted together", "M12 4.500L21 19.500H3zM12 10.500v4M12 17v.2"],
+ ["dashboards", "Dashboards", "One is ready, add your own", "M5 20v-8M12 20V4M19 20v-6"],
+ ["metrics", "Metrics", "Memory, CPU and your own numbers", "M4 4v16h16M7.500 15l3.500-5 3.500 3L19 7"],
+ ["alerts", "Alerts", "Know when something is wrong", "M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 21h4"],
+ ["messages", "Slack and email", "Alerts where your team reads", "M4 5h16v11.500H11l-4.500 3.500v-3.500H4z"],
+ ["storage", "Log storage", "Your disk or your own cloud", "M4.500 6.500c0-3.300 15-3.300 15 0v11c0 3.300-15 3.300-15 0zM4.500 6.500c0 3.300 15 3.300 15 0M4.500 12c0 3.300 15 3.300 15 0"],
+ ["people", "People and access", "Who can see and change what", "M9 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM3 20c0-7 12-7 12 0M16 5a3.300 3.300 0 0 1 0 6M18 14.500c2 .8 3 2.700 3 5.500"]
+]

@@ -1,0 +1,21 @@
+<!-- Metrics | Numbers over time: memory, CPU, requests, and your own. -->
+<section class="hero split"><div><h1>Metrics</h1><p class="lead">Numbers over time: memory, CPU, requests, and your own.</p><p class="ways"><a class="go" href="/guide/metrics.html">Set up metrics</a></p></div><div class="try" data-try="metrics"></div></section>
+<div class="parts">
+<section class="part"><h2>Why you need it</h2><div><p>Some problems grow slowly. Memory rises a little every hour, and after three days the app stops. The logs say nothing until it is too late.</p><p>A line that only goes up says it on the first day.</p></div></section>
+<section class="part"><h2>What metrics add to logs</h2><div><p>Logs tell you what happened. Metrics tell you how much: how much memory the app uses, how many requests come in, how long they take. Together they show if an error came from a full memory or from too many visitors.</p></div></section>
+<section class="part"><h2>How they come in</h2><div><p>Your app shows its numbers at an address, usually <code>/metrics</code>. Noirscope reads that address again and again and saves the numbers. With Node.js it takes a few lines:</p><file name="Node.js, with Express">
+// npm install prom-client
+const metrics = require('prom-client');
+metrics.collectDefaultMetrics();
+app.get('/metrics', async (req, res) => {
+  res.type(metrics.register.contentType).send(await metrics.register.metrics());
+});
+</file><p>The <a href="/guide/metrics.html">guide</a> also has Python, Go and Kubernetes.</p></div></section>
+<section class="part"><h2>Shown by themselves</h2><div><p>The dashboard of the app shows the new numbers without more work. Under <b>Metrics</b> you can search all of them by name.</p></div></section>
+<section class="part"><h2>Prometheus is inside</h2><div><p>The engine is Prometheus, so everything made for it works here too: PromQL queries, rule files, and the many exporters for databases and servers. For example, the requests per second of one app:</p><file name="PromQL">
+sum(rate(http_requests_total{job="shop-api"}[5m]))
+</file></div></section>
+<section class="part"><h2>Optional</h2><div><p>Metrics are not required. Logs, error groups, dashboards and alerts on logs work without them.</p></div></section>
+<section class="part"><h2>An example: the app restarts every few days</h2><div><ol class="do"><li><p>You open the metrics of the app and choose the last 7 days.</p></li><li><p>The memory rises, falls to the bottom at each restart, and rises again.</p></li><li><p>You add an alert at 400 MB. Until the leak is repaired, you restart the app in time, and not in the middle of the night.</p></li></ol></div></section>
+<section class="part"><h2>Questions</h2><div><dl class="ask"><dt>How often are the numbers read?</dt><dd>Every 5 seconds with the Docker files, and every 30 seconds with Helm. You can change it.</dd><dt>My database has no such address. What now?</dt><dd>There are small ready-made programs for it, called exporters, for PostgreSQL, MySQL, Redis and many more. Noirscope reads them like an app.</dd><dt>Can I use my rules from Prometheus?</dt><dd>Yes. Rule files in the format of Prometheus work.</dd></dl></div></section>
+</div>

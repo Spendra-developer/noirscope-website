@@ -1,3 +1,11 @@
+// The Features menu closes with Escape, with a click outside, and when the focus leaves it
+const menu = document.querySelector('.menu');
+if (menu) {
+  const shut = () => { menu.open = false; };
+  document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) shut(); }); menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { shut(); menu.querySelector('summary').focus(); } }); addEventListener('pageshow', shut);
+}
+
 // Copy buttons
 for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent.trim()); b.textContent = 'Copied'; } catch { b.textContent = 'Select it'; }
