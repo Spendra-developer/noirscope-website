@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "repo": "https://github.com/Jsujanchowdary/noirscope-install",
+  "repo": "https://github.com/Spendra-developer/noirscope-install",
   "folder": "noirscope-install",
-  "image": "ghcr.io/jsujanchowdary/noirscope",
-  "chart": "oci://ghcr.io/jsujanchowdary/charts/noirscope"
+  "image": "ghcr.io/spendra-developer/noirscope",
+  "chart": "oci://ghcr.io/spendra-developer/charts/noirscope"
 }
