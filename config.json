@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repo": "https://github.com/Spendra-developer/noirscope-install",
   "folder": "noirscope-install",
   "image": "ghcr.io/spendra-developer/noirscope",

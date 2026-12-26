@@ -12,7 +12,9 @@ echo 'NOIRSCOPE_ADMIN_EMAIL=you@example.com' >> .env
 </sh></li><li><p>Start it.</p><sh>
 docker compose up -d
 </sh></li></ol>
-<h2 id="sign-in">Sign in</h2><p>Show the password, then open <code>http://localhost:9090</code> and sign in with your email address.</p><sh>
+<h2 id="sign-in">Sign in</h2><ol class="do"><li><p>Show the password.</p><sh>
 cat secrets/admin_password
-</sh><p>Change it under <b>Settings</b> afterwards. Without an email address in <code>.env</code>, sign in with the name <code>admin</code>.</p><p>Next: <a href="/guide/add-app.html">connect your first app</a>.</p>
+</sh></li><li><p>Only if you installed it on a server: run this on your own computer, and leave it open. Put in what you normally type after <code>ssh</code>.</p><sh>
+ssh -L 9090:localhost:9090 you@your-server
+</sh></li><li><p>Open <code>http://localhost:9090</code> in your browser and sign in with your email address.</p></li></ol><p>Change the password under <b>Settings</b> afterwards. Without an email address in <code>.env</code>, sign in with the name <code>admin</code>.</p><p>Noirscope starts again by itself after a restart of the server. For other people, or to open it without <code>ssh</code>, see <a href="/guide/team.html">Open it for your team</a>.</p><p>Next: <a href="/guide/add-app.html">connect your first app</a>.</p>
 <h2 id="options">Options in .env</h2><div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>NOIRSCOPE_ADMIN_EMAIL</code></td><td>Email address of the first admin. Used on the first start only.</td></tr><tr><td><code>NOIRSCOPE_PORT</code></td><td>Port on your machine. Normally 9090.</td></tr><tr><td><code>NOIRSCOPE_URL</code></td><td>The address people open in their browser.</td></tr><tr><td><code>NOIRSCOPE_BIND</code></td><td>Which network may reach it. Normally only this machine.</td></tr></tbody></table></div>

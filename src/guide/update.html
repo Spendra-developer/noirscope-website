@@ -1,11 +1,21 @@
 <!-- Update | Move to a newer version of Noirscope. -->
 <h1>Update</h1><p class="lead">Your apps, logs and people stay.</p>
-<h2 id="docker">With Docker</h2><p>First make a copy of the volume <code>noirscope_app-data</code>. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
+<h2 id="docker">With Docker</h2><p>Do this in the folder <code>{{folder}}</code>.</p><ol class="do"><li><p>Make a copy of your data. Noirscope is off for this short time. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
+docker compose stop app
+(umask 077; docker run --rm -v noirscope_app-data:/data:ro alpine:3 \
+  tar cz -C /data . > noirscope-backup.tgz)
+</sh></li><li><p>Get the new version and start it.</p><sh>
 git pull
 docker compose pull
 docker compose up -d
-</sh>
-<h2 id="helm">With Helm</h2><p>First make a copy of the volume. An update can change how data is saved, and then the older version cannot read it any more. Put the new version number in place of <code>{{version}}</code>.</p><sh>
+</sh></li></ol><p class="warn">The copy holds your keys and passwords. Keep it private.</p>
+<h3>Go back to the copy</h3><p>This replaces everything Noirscope has saved since then.</p><sh>
+docker compose stop app
+docker run --rm -i -v noirscope_app-data:/data alpine:3 \
+  sh -c 'find /data -mindepth 1 -delete && tar xz -C /data' < noirscope-backup.tgz
+docker compose up -d
+</sh><p>If the older version must read it, get its files first, for example with <code>git checkout v1.0.0</code>.</p>
+<h2 id="helm">With Helm</h2><ol class="do"><li><p>Make a copy of the volume <code>data-noirscope-0</code>, with a snapshot of your cloud or your backup program. An update can change how data is saved, and then the older version cannot read it any more.</p></li><li><p>Update. This is the command for version {{version}}.</p><sh>
 helm upgrade noirscope {{chart}} \
   --version {{version}} -n monitoring --reset-then-reuse-values
-</sh>
+</sh></li></ol>

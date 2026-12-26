@@ -27,4 +27,4 @@ helm show values {{chart}} \
 </sh>
 <h2 id="remove">Remove</h2><sh>
 helm uninstall noirscope -n monitoring
-</sh><p>The volume with your data stays, until you delete it yourself.</p>
+</sh><p>The volumes with your data and the secret with the first password stay, until you delete them yourself. If you install it again in the same namespace, everything is still there, and you sign in with the password you used last.</p>

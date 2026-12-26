@@ -1,3 +1,59 @@
 <!-- Docker and Kubernetes | Send container logs to Noirscope with a log collector. -->
 <h1>Docker and Kubernetes</h1><p class="lead">Container logs come in through a log collector.</p>
-<h2 id="collector">Connect a collector</h2><p>A log collector reads the logs of your containers and sends them to Noirscope. Any program that can send to Loki works, such as Grafana Alloy, Fluent Bit or Vector. Give it these values:</p><div class="wide"><table><tbody><tr><th>Address</th><td><code>https://watch.example.com/loki/api/v1/push</code></td></tr><tr><th>Login</th><td>Bearer token: your key</td></tr><tr><th>Or</th><td>User name: anything. Password: your key</td></tr></tbody></table></div>
+<p>These examples use Vector, a free log collector. The easy way: when you add an app, press <b>From Docker or Kubernetes</b>. Noirscope then writes the whole command for you, with your key in it.</p>
+<h2 id="docker">Docker</h2><p>For Noirscope and your container on the same machine. Put in the name of your container in place of <code>my-app</code>, as <code>docker ps</code> shows it, and your key.</p><sh>
+docker inspect -f 'found {{.Name}}' my-app \
+  || echo 'There is no container called my-app. See: docker ps'
+mkdir -p ~/noirscope-logs
+(umask 077; cat > ~/noirscope-logs/my-app.yaml) <<'EOF'
+sources:
+  app: { type: docker_logs, include_containers: ["my-app"] }
+sinks:
+  noirscope:
+    type: loki
+    inputs: [app]
+    endpoint: http://app:9090
+    auth: { strategy: bearer, token: "nsk_your_key" }
+    encoding: { codec: text }
+    labels: { app: "my-app" }
+EOF
+docker rm -f noirscope-logs-my-app >/dev/null 2>&1
+docker run -d --name noirscope-logs-my-app --restart unless-stopped \
+  --network noirscope_default \
+  -v ~/noirscope-logs/my-app.yaml:/etc/vector/vector.yaml:ro \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  timberio/vector:0.64.0-alpine
+</sh><p>If Noirscope runs on another machine, use its address, such as <code>https://watch.example.com</code>, in place of <code>http://app:9090</code>, and leave out <code>--network noirscope_default</code>.</p><p class="warn">The collector can see all containers of this machine, because it uses the Docker socket. It only sends the one you name.</p>
+<h2 id="kubernetes">Kubernetes</h2><p>For Noirscope in the namespace <code>monitoring</code> of the same cluster. Put in your key, and a label of your pods in place of <code>app=my-app</code>.</p><sh>
+kubectl -n monitoring create secret generic noirscope-logs-my-app \
+  --from-literal=key=nsk_your_key --dry-run=client -o yaml | kubectl apply -f -
+cat > noirscope-logs-my-app.yaml <<'EOF'
+role: Agent
+service: { enabled: false }
+serviceHeadless: { enabled: false }
+persistence: { hostPath: { path: /var/lib/noirscope-logs-my-app } }
+extraVolumes: [{ name: key, secret: { secretName: noirscope-logs-my-app } }]
+extraVolumeMounts: [{ name: key, mountPath: /noirscope, readOnly: true }]
+customConfig:
+  data_dir: /vector-data-dir
+  secret: { noirscope: { type: directory, path: /noirscope } }
+  sources:
+    app:
+      type: kubernetes_logs
+      extra_label_selector: "app=my-app"
+      glob_minimum_cooldown_ms: 5000
+  sinks:
+    noirscope:
+      type: loki
+      inputs: [app]
+      endpoint: http://noirscope.monitoring:9090
+      auth: { strategy: bearer, token: "SECRET[noirscope.key]" }
+      encoding: { codec: text }
+      labels: { app: "my-app" }
+EOF
+helm upgrade --install noirscope-logs-my-app vector --repo https://helm.vector.dev \
+  --version 0.64.0 -n monitoring -f noirscope-logs-my-app.yaml
+kubectl -n monitoring rollout restart ds \
+  -l app.kubernetes.io/instance=noirscope-logs-my-app
+</sh><p>To see the labels of your pods: <code>kubectl get pods --show-labels</code>. The first lines can take up to a minute.</p>
+<h2 id="collector">Another collector</h2><p>Any program that can send to Loki works, such as Grafana Alloy or Fluent Bit. Give it these values:</p><div class="wide"><table><tbody><tr><th>Address</th><td><code>https://watch.example.com/loki/api/v1/push</code></td></tr><tr><th>Login</th><td>Bearer token: your key</td></tr><tr><th>Or</th><td>User name: anything. Password: your key</td></tr></tbody></table></div><p>A collector sends each line as it is. The reader for PM2, systemd and log files hides passwords and tokens, a collector does not.</p>

@@ -1,7 +1,43 @@
 <!-- Open it for your team | Put HTTPS in front of Noirscope so that other people can use it. -->
 <h1>Open it for your team</h1><p class="lead">At first only you can reach Noirscope. For other people it needs an address with HTTPS.</p>
-<h2 id="docker">With Docker</h2><p>Put a web server with HTTPS in front of it, such as Caddy, nginx or Traefik, and send the traffic to port 9090. Then tell Noirscope its public address, so that links in emails work:</p><sh>
+<h2 id="docker">With Docker</h2><p>You need a domain name that points to your server, and a web server with HTTPS in front of Noirscope.</p><ol class="do"><li><p>Set up the web server. With <a href="https://caddyserver.com/docs/install">Caddy</a> this is the whole file, and it gets the certificate by itself:</p><file name="/etc/caddy/Caddyfile">
+watch.example.com {
+  reverse_proxy localhost:9090
+}
+</file><p>With nginx, put this into the <code>server</code> part that has your certificate:</p><file name="nginx">
+location / {
+  proxy_pass http://127.0.0.1:9090;
+  proxy_http_version 1.1;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-For $remote_addr;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_buffering off;
+  proxy_read_timeout 1h;
+  client_max_body_size 20m;
+}
+</file></li><li><p>Tell Noirscope its public address, so that links in emails work. Do this in the folder <code>{{folder}}</code>.</p><sh>
 echo 'NOIRSCOPE_URL=https://watch.example.com' >> .env
 docker compose up -d
-</sh><p class="warn">Without HTTPS, passwords travel unprotected.</p><p>If the web server runs on another machine, also add <code>NOIRSCOPE_BIND=0.0.0.0</code> to <code>.env</code>.</p>
-<h2 id="helm">With Helm</h2><p>The service is only reachable inside the cluster. Put an Ingress or a load balancer with HTTPS in front of the service <code>noirscope</code>, port 9090, and set <code>externalUrl</code> to its address.</p><p class="warn">Without HTTPS, passwords travel unprotected.</p>
+</sh></li></ol><p class="warn">Without HTTPS, passwords travel unprotected.</p><p>If the web server runs on another machine, also add <code>NOIRSCOPE_BIND=0.0.0.0</code> to <code>.env</code>.</p>
+<h2 id="helm">With Helm</h2><p>The service is only reachable inside the cluster. You need an Ingress controller and a certificate in a secret.</p><file name="ingress.yaml">
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: noirscope
+  namespace: monitoring
+spec:
+  ingressClassName: nginx             # the name of your controller
+  tls:
+    - hosts: [watch.example.com]
+      secretName: noirscope-tls       # the secret with your certificate
+  rules:
+    - host: watch.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: noirscope, port: { number: 9090 } }
+</file><p>Use it, and set <code>externalUrl</code> to the same address in your <a href="/guide/helm.html#options">values.yaml</a>.</p><sh>
+kubectl apply -f ingress.yaml
+</sh><p class="warn">Without HTTPS, passwords travel unprotected.</p>
