@@ -5,6 +5,7 @@ docker compose stop app
 (umask 077; docker run --rm -v noirscope_app-data:/data:ro alpine:3 \
   tar cz -C /data . > noirscope-backup.tgz)
 </sh></li><li><p>Get the new version and start it.</p><sh>
+git checkout main
 git pull
 docker compose pull
 docker compose up -d

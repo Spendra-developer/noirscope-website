@@ -6,7 +6,8 @@
 <main id="main"><p class="crumbs"><a href="../guide/">Guide</a><svg class="i " width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><span>Install</span><svg class="i " width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><span>Update</span></p><article><h1>Update</h1><p class="lead">Your apps, logs and people stay.</p>
 <h2 id="docker">With Docker</h2><p>Do this in the folder <code>noirscope-install</code>.</p><ol class="do"><li><p>Make a copy of your data. Noirscope is off for this short time. An update can change how data is saved, and then the older version cannot read it any more.</p><figure class="sh"><pre tabindex="0"><code><span class="line">docker compose stop app</span>
 <span class="line">(umask 077; docker run --rm -v noirscope_app-data:/data:ro alpine:3 \</span>
-<span class="more">  tar cz -C /data . &gt; noirscope-backup.tgz)</span></code></pre><button type="button" class="copy">Copy</button></figure></li><li><p>Get the new version and start it.</p><figure class="sh"><pre tabindex="0"><code><span class="line">git pull</span>
+<span class="more">  tar cz -C /data . &gt; noirscope-backup.tgz)</span></code></pre><button type="button" class="copy">Copy</button></figure></li><li><p>Get the new version and start it.</p><figure class="sh"><pre tabindex="0"><code><span class="line">git checkout main</span>
+<span class="line">git pull</span>
 <span class="line">docker compose pull</span>
 <span class="line">docker compose up -d</span></code></pre><button type="button" class="copy">Copy</button></figure></li></ol><p class="warn">The copy holds your keys and passwords. Keep it private.</p>
 <h3>Go back to the copy</h3><p>This replaces everything Noirscope has saved since then.</p><figure class="sh"><pre tabindex="0"><code><span class="line">docker compose stop app</span>
