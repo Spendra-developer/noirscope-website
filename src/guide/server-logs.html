@@ -8,5 +8,12 @@ NOIRSCOPE_KEY=nsk_your_key node ~/noirscope-logs.mjs \
 <p>For systemd, your user must be allowed to read the logs. If it is not, the command says so. This allows it; then log out and in again:</p><sh>
 sudo usermod -aG systemd-journal $(id -un)
 </sh>
-<h2 id="secrets">Passwords in your logs</h2><p class="warn">The reader hides some passwords, tokens and keys, but not all of them. It can miss common forms such as <code>password: hunter2</code> and cookies. Do not send logs that contain secrets.</p>
+<h2 id="secrets">Passwords in your logs</h2><p class="warn">The reader hides passwords, tokens, keys and cookies that it recognises. It cannot know a password that stands alone in a sentence, so it is still best not to log secrets.</p>
+<h2 id="renew">Renew the reader</h2><p>The reader is a copy on your server, so an update of Noirscope does not change it. After an update, get the new one there and restart it:</p><sh>
+curl -fsSo ~/noirscope-logs.mjs https://watch.example.com/assets/pull-logs.mjs
+# with PM2
+pm2 restart noirscope-logs-my-app
+# with systemd
+sudo systemctl restart noirscope-logs-my-app
+</sh>
 <h2 id="keep">Keep it running</h2><p>The reader works as long as the terminal is open. <kbd>Ctrl</kbd> + <kbd>C</kbd> stops it. To let it run all the time, open <b>Keep it running after you log out</b> under the command in Noirscope, and use the command from there. Do this once for each app.</p><div class="wide"><table><thead><tr><th>Your app runs with</th><th>What the command does</th></tr></thead><tbody><tr><td>PM2</td><td>Adds the reader to PM2 and saves the list. Run <code>pm2 startup</code> once and do what it says, so that PM2 starts after a restart of the server</td></tr><tr><td>systemd, or a log file</td><td>Makes a small service, which also starts after a restart of the server</td></tr></tbody></table></div><p>If Noirscope is off for a moment, the reader waits and then sends the missing lines. After a longer break, or when the reader itself was stopped, some lines can be missing. Your own log still has them.</p>

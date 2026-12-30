@@ -1,11 +1,12 @@
 <!-- Update | Move to a newer version of Noirscope. -->
 <h1>Update</h1><p class="lead">Your apps, logs and people stay.</p>
 <p class="warn">Version 1.1.0 saves its data in a new way. Going back to 1.0.1 or 1.0.0 only works with a copy made before the update, so do not skip that step.</p>
+<p>What is new is in the <a href="{{repo}}/blob/main/CHANGES.md">list of changes</a>. Do you use the reader for PM2, systemd or log files? After the update, <a href="/guide/server-logs.html#renew">renew it too</a>.</p>
 <h2 id="one">With one command</h2><p>For Noirscope started with <code>docker run</code>.</p><ol class="do"><li><p>Stop it, and make a copy of your data. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
 docker stop -t 60 noirscope
 (umask 077; docker run --rm -v noirscope-data:/data:ro alpine:3 \
   tar cz -C /data . > noirscope-backup.tgz)
-</sh></li><li><p>Start version {{version}} with the same data. If you set <code>NOIRSCOPE_URL</code> before, add it again.</p><sh>
+</sh></li><li><p>Start version {{version}} with the same data. If you added lines with <code>-e</code> before, such as <code>NOIRSCOPE_URL</code>, add all of them again. Without your <code>NOIRSCOPE_RETENTION</code>, metrics older than 15 days are deleted.</p><sh>
 docker rm noirscope
 docker run -d --name noirscope --restart unless-stopped \
   -p 127.0.0.1:9090:9090 -v noirscope-data:/data \
