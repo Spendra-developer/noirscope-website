@@ -1,7 +1,26 @@
 <!-- Update | Move to a newer version of Noirscope. -->
 <h1>Update</h1><p class="lead">Your apps, logs and people stay.</p>
 <p class="warn">Version 1.1.0 saves its data in a new way. Going back to 1.0.1 or 1.0.0 only works with a copy made before the update, so do not skip that step.</p>
-<h2 id="docker">With Docker</h2><p>Do this in the folder <code>{{folder}}</code>.</p><ol class="do"><li><p>Make a copy of your data. Noirscope is off for this short time. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
+<h2 id="one">With one command</h2><p>For Noirscope started with <code>docker run</code>.</p><ol class="do"><li><p>Stop it, and make a copy of your data. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
+docker stop -t 60 noirscope
+(umask 077; docker run --rm -v noirscope-data:/data:ro alpine:3 \
+  tar cz -C /data . > noirscope-backup.tgz)
+</sh></li><li><p>Start version {{version}} with the same data. If you set <code>NOIRSCOPE_URL</code> before, add it again.</p><sh>
+docker rm noirscope
+docker run -d --name noirscope --restart unless-stopped \
+  -p 127.0.0.1:9090:9090 -v noirscope-data:/data \
+  --add-host host.docker.internal:host-gateway \
+  {{image}}:{{version}}
+</sh></li><li><p>Only if Noirscope gets logs or metrics from other containers: connect it to their network again.</p><sh>
+docker network connect --alias app noirscope_default noirscope
+</sh></li></ol><p class="warn">The copy holds your keys and passwords. Keep it private.</p>
+<h3 id="one-back">Go back to the copy</h3><p>This replaces everything Noirscope has saved since then.</p><sh>
+docker stop -t 60 noirscope
+docker run --rm -i -v noirscope-data:/data alpine:3 \
+  sh -c 'find /data -mindepth 1 -delete && tar xz -C /data' < noirscope-backup.tgz
+docker start noirscope
+</sh>
+<h2 id="docker">With Docker Compose</h2><p>Do this in the folder <code>{{folder}}</code>.</p><ol class="do"><li><p>Make a copy of your data. Noirscope is off for this short time. An update can change how data is saved, and then the older version cannot read it any more.</p><sh>
 docker compose stop app
 (umask 077; docker run --rm -v noirscope_app-data:/data:ro alpine:3 \
   tar cz -C /data . > noirscope-backup.tgz)

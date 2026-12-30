@@ -20,6 +20,8 @@
 <span class="more">    encoding: { codec: text }</span>
 <span class="more">    labels: { app: "my-app" }</span>
 <span class="more">EOF</span>
+<span class="line">(docker network create noirscope_default</span>
+<span class="line">docker network connect --alias app noirscope_default noirscope) &gt;/dev/null 2&gt;&amp;1</span>
 <span class="line">docker rm -f noirscope-logs-my-app &gt;/dev/null 2&gt;&amp;1</span>
 <span class="line">docker run -d --name noirscope-logs-my-app --restart unless-stopped \</span>
 <span class="more">  --network noirscope_default \</span>
@@ -59,4 +61,4 @@
 <h2 id="collector">Another collector</h2><p>Any program that can send to Loki works, such as Grafana Alloy or Fluent Bit. Give it these values:</p><div class="wide"><table><tbody><tr><th>Address</th><td><code>https://watch.example.com/loki/api/v1/push</code></td></tr><tr><th>Login</th><td>Bearer token: your key</td></tr><tr><th>Or</th><td>User name: anything. Password: your key</td></tr></tbody></table></div><p>A collector sends each line as it is. The reader for PM2, systemd and log files hides passwords and tokens, a collector does not.</p>
 </article><nav class="next" aria-label="Previous and next page"><a href="../guide/server-logs.html"><small>Previous</small>PM2, systemd, log files</a><a class="after" href="../guide/code-logs.html"><small>Next</small>From your code</a></nav></main>
 <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#docker">Docker</a><a href="#kubernetes">Kubernetes</a><a href="#collector">Another collector</a></nav></div>
-<footer><canvas class="bits" aria-hidden="true"></canvas><div class="end"><a class="name" href="../">noirscope</a><nav aria-label="More"><a href="../">Home</a><a href="../features.html">Features</a><a href="../guide/">Guide</a><a href="../licence.html">Licence</a><a href="../credits.html">Credits</a><a href="https://github.com/Spendra-developer/noirscope-install">Install files</a><a href="https://github.com/Spendra-developer/noirscope-install/issues">Report a problem</a></nav><span>Version 1.1.1</span></div><p>© 2026 Spendra. Noirscope is developed by Spendra.</p></footer></body></html>
+<footer><canvas class="bits" aria-hidden="true"></canvas><div class="end"><a class="name" href="../">noirscope</a><nav aria-label="More"><a href="../">Home</a><a href="../features.html">Features</a><a href="../guide/">Guide</a><a href="../licence.html">Licence</a><a href="../credits.html">Credits</a><a href="https://github.com/Spendra-developer/noirscope-install">Install files</a><a href="https://github.com/Spendra-developer/noirscope-install/issues">Report a problem</a></nav><span>Version 1.1.2</span></div><p>© 2026 Spendra. Noirscope is developed by Spendra.</p></footer></body></html>

@@ -14,7 +14,11 @@ start_http_server(8000)
 </file><file name="Go">
 // go get github.com/prometheus/client_golang/prometheus/promhttp
 http.Handle("/metrics", promhttp.Handler())
-</file><p>Then open the app in Noirscope, go to <b>Settings &gt; Reading metrics</b> and enter the address. If Noirscope runs in Docker, it must be the address as seen from its container:</p><div class="wide"><table><thead><tr><th>Your app runs</th><th>Address</th></tr></thead><tbody><tr><td>On the same machine</td><td><code>http://host.docker.internal:3000/metrics</code></td></tr><tr><td>In another container</td><td>Join it to the network <code>noirscope_default</code>, then <code>http://container-name:3000/metrics</code></td></tr><tr><td>On another machine</td><td><code>http://its-address:3000/metrics</code></td></tr></tbody></table></div><p>In Kubernetes, add this to the pod template of your Deployment instead. There is no address to enter.</p><file name="deployment.yaml">
+</file><p>Then open the app in Noirscope, go to <b>Settings &gt; Reading metrics</b> and enter the address. If Noirscope runs in Docker, it must be the address as seen from its container:</p><div class="wide"><table><thead><tr><th>Your app runs</th><th>Address</th></tr></thead><tbody><tr><td>On the same machine</td><td><code>http://host.docker.internal:3000/metrics</code></td></tr><tr><td>In another container</td><td>Join it to the network <code>noirscope_default</code> (<a href="#network">see below</a>), then <code>http://container-name:3000/metrics</code></td></tr><tr><td>On another machine</td><td><code>http://its-address:3000/metrics</code></td></tr></tbody></table></div><p id="network">Docker Compose makes that network by itself. If you started Noirscope with one command, make it first, then add your container:</p><sh>
+docker network create noirscope_default
+docker network connect --alias app noirscope_default noirscope
+docker network connect noirscope_default my-app
+</sh><p>In Kubernetes, add this to the pod template of your Deployment instead. There is no address to enter.</p><file name="deployment.yaml">
 metadata:
   annotations:
     prometheus.io/scrape: "true"

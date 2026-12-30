@@ -1,6 +1,16 @@
-<!-- Install with Docker | Run Noirscope with Docker Compose, step by step. -->
-<h1>Install with Docker</h1><p class="lead">For one server or your own computer. You need Docker with Compose, and Git.</p>
-<h2 id="install">Install</h2><ol class="do"><li><p>Get the install files.</p><sh>
+<!-- Install with Docker | Run Noirscope with one Docker command, or with Docker Compose. -->
+<h1>Install with Docker</h1><p class="lead">For one server or your own computer. You only need Docker.</p>
+<h2 id="one">One command</h2><ol class="do"><li><p>Start it.</p><sh>
+docker run -d --name noirscope --restart unless-stopped \
+  -p 127.0.0.1:9090:9090 -v noirscope-data:/data \
+  --add-host host.docker.internal:host-gateway \
+  {{image}}:{{version}}
+</sh></li><li><p>Show the first password. It can take a few seconds.</p><sh>
+docker logs noirscope
+</sh></li><li><p>Only if you installed it on a server: run this on your own computer, and leave it open. Put in what you normally type after <code>ssh</code>.</p><sh>
+ssh -L 9090:localhost:9090 you@your-server
+</sh></li><li><p>Open <code>http://localhost:9090</code> in your browser, sign in as <code>admin</code>, and change the password under <b>Settings</b>.</p></li></ol><p>That is all. Your logs, apps and people are in the volume <code>noirscope-data</code> and stay when you replace the container. To use your own domain name later, see <a href="/guide/team.html">Open it for your team</a>.</p><p>Next: <a href="/guide/add-app.html">connect your first app</a>.</p>
+<h2 id="install">With Docker Compose</h2><p>Compose also starts two helpers: one shows the CPU, memory and disk of the server, the other sends the alerts of rule files. You need Docker with Compose, and Git.</p><ol class="do"><li><p>Get the install files.</p><sh>
 git clone {{repo}}.git
 cd {{folder}}
 </sh></li><li><p>Make a password for the first sign-in.</p><sh>
@@ -12,9 +22,9 @@ echo 'NOIRSCOPE_ADMIN_EMAIL=you@example.com' >> .env
 </sh></li><li><p>Start it.</p><sh>
 docker compose up -d
 </sh></li></ol>
-<h2 id="sign-in">Sign in</h2><ol class="do"><li><p>Show the password.</p><sh>
+<h3 id="sign-in">Sign in</h3><ol class="do"><li><p>Show the password.</p><sh>
 cat secrets/admin_password
 </sh></li><li><p>Only if you installed it on a server: run this on your own computer, and leave it open. Put in what you normally type after <code>ssh</code>.</p><sh>
 ssh -L 9090:localhost:9090 you@your-server
 </sh></li><li><p>Open <code>http://localhost:9090</code> in your browser and sign in with your email address.</p></li></ol><p>Change the password under <b>Settings</b> afterwards. Without an email address in <code>.env</code>, sign in with the name <code>admin</code>.</p><p>Noirscope starts again by itself after a restart of the server. For other people, or to open it without <code>ssh</code>, see <a href="/guide/team.html">Open it for your team</a>.</p><p>Next: <a href="/guide/add-app.html">connect your first app</a>.</p>
-<h2 id="options">Options in .env</h2><div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>NOIRSCOPE_ADMIN_EMAIL</code></td><td>Email address of the first admin. Used on the first start only.</td></tr><tr><td><code>NOIRSCOPE_PORT</code></td><td>Port on your machine. Normally 9090.</td></tr><tr><td><code>NOIRSCOPE_URL</code></td><td>The address people open in their browser.</td></tr><tr><td><code>NOIRSCOPE_BIND</code></td><td>Which network may reach it. Normally only this machine.</td></tr></tbody></table></div>
+<h3 id="options">Options in .env</h3><div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>NOIRSCOPE_ADMIN_EMAIL</code></td><td>Email address of the first admin. Used on the first start only.</td></tr><tr><td><code>NOIRSCOPE_PORT</code></td><td>Port on your machine. Normally 9090.</td></tr><tr><td><code>NOIRSCOPE_URL</code></td><td>The address people open in their browser.</td></tr><tr><td><code>NOIRSCOPE_BIND</code></td><td>Which network may reach it. Normally only this machine.</td></tr></tbody></table></div>

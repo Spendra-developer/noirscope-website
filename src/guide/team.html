@@ -15,10 +15,17 @@ location / {
   proxy_read_timeout 1h;
   client_max_body_size 20m;
 }
-</file></li><li><p>Tell Noirscope its public address, so that links in emails work. Do this in the folder <code>{{folder}}</code>.</p><sh>
+</file></li><li><p>Tell Noirscope its public address, so that links in emails work. If you started it with one command, start it again like this. Your data stays.</p><sh>
+docker stop -t 60 noirscope && docker rm noirscope
+docker run -d --name noirscope --restart unless-stopped \
+  -p 127.0.0.1:9090:9090 -v noirscope-data:/data \
+  --add-host host.docker.internal:host-gateway \
+  -e NOIRSCOPE_URL=https://watch.example.com \
+  {{image}}:{{version}}
+</sh><p>With Docker Compose, do this in the folder <code>{{folder}}</code>:</p><sh>
 echo 'NOIRSCOPE_URL=https://watch.example.com' >> .env
 docker compose up -d
-</sh></li></ol><p class="warn">Without HTTPS, passwords travel unprotected.</p><p>If the web server runs on another machine, also add <code>NOIRSCOPE_BIND=0.0.0.0</code> to <code>.env</code>.</p>
+</sh></li></ol><p class="warn">Without HTTPS, passwords travel unprotected.</p><p>If the web server runs on another machine, also add <code>NOIRSCOPE_BIND=0.0.0.0</code> to <code>.env</code>, or write <code>-p 9090:9090</code> in the one command.</p>
 <h2 id="helm">With Helm</h2><p>The service is only reachable inside the cluster. You need an Ingress controller and a certificate in a secret.</p><file name="ingress.yaml">
 apiVersion: networking.k8s.io/v1
 kind: Ingress

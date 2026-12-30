@@ -17,6 +17,8 @@ sinks:
     encoding: { codec: text }
     labels: { app: "my-app" }
 EOF
+(docker network create noirscope_default
+docker network connect --alias app noirscope_default noirscope) >/dev/null 2>&1
 docker rm -f noirscope-logs-my-app >/dev/null 2>&1
 docker run -d --name noirscope-logs-my-app --restart unless-stopped \
   --network noirscope_default \
