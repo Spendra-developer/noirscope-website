@@ -23,7 +23,7 @@ const write = (file, here, title, about, body, cls = '', at = '') => { const dep
 <body class="${cls}"><a class="skip" href="#main">Skip to the text</a>
 <header><a class="name" href="/">noirscope</a><nav aria-label="Main">${NAV.map(([n, to]) => n === 'Features' ? menu(here, at) : `<a href="${to}"${n === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>
 ${body}
-<footer><canvas class="bits" aria-hidden="true"></canvas><div class="end"><a class="name" href="/">noirscope</a><nav aria-label="More">${NAV.map(([n, to]) => `<a href="${to}">${n}</a>`).join('')}<a href="/licence.html">Licence</a><a href="/credits.html">Credits</a><a href="${config.repo}">Install files</a><a href="${config.repo}/issues">Report a problem</a></nav><span>Version ${config.version}</span></div><p>© 2026 Spendra. Noirscope is developed by Spendra.</p></footer></body></html>
+<footer><canvas class="bits" aria-hidden="true"></canvas><div class="end"><a class="name" href="/">noirscope</a><nav aria-label="More">${NAV.map(([n, to]) => `<a href="${to}">${n}</a>`).join('')}<a href="/contact.html">Contact</a><a href="/licence.html">Licence</a><a href="/credits.html">Credits</a><a href="${config.repo}">Install files</a><a href="${config.repo}/issues">Report a problem</a></nav><span>Version ${config.version}</span></div><p>© 2026 Spendra. Noirscope is developed by Spendra.</p></footer></body></html>
 `, depth)); };
 const to = id => `/guide/${id === 'index' ? '' : `${id}.html`}`;
 fs.rmSync('docs', { recursive: true, force: true }); for (const d of ['guide', 'features']) fs.mkdirSync(`docs/${d}`, { recursive: true });
@@ -44,7 +44,7 @@ all.forEach(({ folder, id, name }, i) => {
 // the licence text is an unchanged copy; only its marks for headings and bold words are drawn
 const terms = text => text.trim().split(/\n\s*\n/).slice(1).map(p => p.replace(/\s*\n\s*/g, ' ')).map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\*(.+)\*$/, '<em>$1</em>').replace(/^URL: (\S+)$/, 'Elastic License 2.0, from <a href="$1">$1</a>')}</p>`).join('\n');
 write('licence.html', '', 'Noirscope licence', 'What you may do with Noirscope.', `<main id="main" class="plain credits terms">${fs.readFileSync('src/licence.html', 'utf8').replace('<licence></licence>', () => terms(fs.readFileSync('src/licence.txt', 'utf8')))}</main>`);
-{ const p = read('src/pages/credits.html'); write('credits.html', '', 'Noirscope credits', p.about, `<main id="main" class="plain credits">${p.body}</main>`); }
+for (const f of ['credits', 'contact']) { const p = read(`src/pages/${f}.html`); write(`${f}.html`, '', `Noirscope ${f}`, p.about, `<main id="main" class="plain credits">${p.body}</main>`); }
 write('404.html', '', 'Page not found', 'This page does not exist.', '<main id="main" class="plain"><h1>No such page</h1><p>The address is wrong, or the page has moved. <a href="/">Go to the first page</a> or <a href="/guide/">open the guide</a>.</p></main>');
 fs.writeFileSync('docs/.nojekyll', '');
 const pages = [...fs.readdirSync('docs'), ...['guide', 'features'].flatMap(d => fs.readdirSync(`docs/${d}`).map(f => `${d}/${f}`))].filter(f => f.endsWith('.html'));

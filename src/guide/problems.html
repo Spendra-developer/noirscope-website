@@ -18,6 +18,15 @@ kubectl -n monitoring get pods
 kubectl -n monitoring describe pod noirscope-0
 kubectl -n monitoring logs noirscope-0
 </sh>
-<h2 id="disk">The disk is full</h2><p>While the disk is more than 90% full, new logs are not saved. The page <b>Apps</b> then shows a warning. See what Docker itself uses, and make space:</p><sh>
+<h2 id="option">The page cannot be opened after I added an option</h2><p>With one Docker command, an option at the end replaces the normal ones. Always write all of them, for example to keep metrics for 30 days:</p><sh>
+docker stop -t 60 noirscope && docker rm noirscope
+docker run -d --name noirscope --restart unless-stopped \
+  -p 127.0.0.1:9090:9090 -v noirscope-data:/data \
+  --add-host host.docker.internal:host-gateway \
+  {{image}}:{{version}} \
+  --listen=0.0.0.0:9090 --loki.bin=/usr/bin/loki --retention=30d
+</sh><p>Your data stays.</p>
+<h2 id="disk">The disk is full</h2><p>While the disk is more than 90% full, new logs are not saved. The page <b>Apps</b> then shows a warning, but you get no message. When it is completely full, alerts can stop and signing in fails. See what Docker itself uses, and make space:</p><sh>
 docker system df
 </sh>
+<h2 id="more">Something else</h2><p>Look at the <a href="https://github.com/Spendra-developer/noirscope-install/blob/main/KNOWN-PROBLEMS.md">known problems of this version</a>, or <a href="/contact.html">write to us</a>.</p>
