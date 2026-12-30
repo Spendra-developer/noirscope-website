@@ -22,10 +22,13 @@ check() {
 
 server() { ssh -o BatchMode=yes -o ConnectTimeout=15 "${SITE_SERVER:?}" "$@"; }
 
-# Every file that people get must be the file in this folder.
+# Every file that people get must be the file in this folder. A slow connection is tried again, and is not called a wrong file.
 same() {
-  local bad; bad=$(cd "$1" && find . -type f ! -name .DS_Store | sed 's|^\./||' | xargs -P 8 -I{} sh -c 'curl -fsS -m 20 "$0/$1" 2>/dev/null | cmp -s - "$1" || echo "$1"' "${SITE_URL:?}" {})
-  [ -z "$bad" ] || { echo "not the same on ${SITE_URL}:"; echo "$bad" | head; return 1; }
+  local bad t; t=$(mktemp -d)
+  bad=$(cd "$1" && find . -type f ! -name .DS_Store | sed 's|^\./||' | T=$t xargs -P 6 -n 1 sh -c 'f=$T/$$
+    for i in 1 2 3 4; do curl -fsS --connect-timeout 5 -m 12 -o "$f" "$0/$1" 2>/dev/null && { cmp -s "$f" "$1" || echo "other content: $1"; exit 0; }; sleep 1; done
+    echo "no answer: $1"' "${SITE_URL:?}")
+  rm -rf "$t"; [ -z "$bad" ] || { echo "not the same on ${SITE_URL}:"; echo "$bad" | head; return 1; }
 }
 
 # Changes the live folder and the one before. Nothing else on the server is touched.
